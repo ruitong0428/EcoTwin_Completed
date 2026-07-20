@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoTwin AI - Coolest Project 2026</title>
+
+<link href="style.css" rel="stylesheet"/></head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="brandmark"><span class="leaf"></span>EcoTwin</div>
+<div class="pagenav" id="pagenav"></div>
+<div id="app">
+<!-- PAGE 1 — HERO -->
+<section class="page active" data-title="Welcome" id="page-hero">
+<div class="stage">
+<span class="eyebrow">An AI City Policy Simulator</span>
+<h1 class="hero-title">Simulate policy.<br/><span class="grad">Shape Malaysia's future.</span></h1>
+<p class="lede">Choose a Malaysian city, set real environmental policies, and let an AI model project ten years of change — temperature, air quality, wellbeing, and energy — before a single decision is made in real life.</p>
+<canvas height="260" id="hero-canvas" width="880"></canvas>
+<div class="sdg-row" id="sdg-row-hero"></div>
+</div>
+</section>
+<!-- PAGE 2 — CITY -->
+<section class="page" data-title="Your City" id="page-city">
+<span class="eyebrow">Step 1 of 3</span>
+<h2 class="page-title">Choose your city</h2>
+<p class="lede">Every city starts from its own real baseline — climate, air quality, and green cover differ across Malaysia. Choose from all 16 Malaysian states &amp; federal territories.</p>
+<div class="city-filter" id="city-filter"></div>
+<div class="city-grid" id="city-grid"></div>
+</section>
+<!-- PAGE 3 — POLICY -->
+<section class="page" data-title="Set Policy" id="page-policy">
+<span class="eyebrow">Step 2 of 3</span>
+<h2 class="page-title">Set your policies</h2>
+<p class="lede">These sliders mirror real Malaysian environmental programmes. Adjust them and watch your city twin respond instantly.</p>
+<div class="policy-layout">
+<div class="twin-panel">
+<canvas height="280" id="twin-canvas" width="420"></canvas>
+<div class="twin-readout">
+<div class="readout-item"><div class="val" id="ro-temp">--</div><div class="lbl">Temp °C</div></div>
+<div class="readout-item"><div class="val" id="ro-aqi">--</div><div class="lbl">AQI</div></div>
+<div class="readout-item"><div class="val" id="ro-happy">--</div><div class="lbl">Wellbeing</div></div>
+<div class="readout-item"><div class="val" id="ro-green">--</div><div class="lbl">Renewable %</div></div>
+</div>
+</div>
+<div class="sliders" id="sliders"></div>
+</div>
+</section>
+<!-- PAGE 4 — SIMULATE -->
+<section class="page" data-title="Simulation" id="page-sim">
+<span class="eyebrow">Step 3 of 3 · AI Forecast Engine</span>
+<h2 class="page-title">Watch your city evolve.</h2>
+<p class="lede" id="sim-lede">Run the model to reveal how your policy choices reshape the next decade.</p>
+<div class="sim-shell">
+<div class="sim-visual-card">
+<div class="sim-canvas-wrap">
+<canvas height="350" id="sim-canvas" width="700"></canvas>
+<div class="sim-overlay">
+<div class="live-chip"><span class="live-dot"></span>Digital Twin Live</div>
+<div class="confidence-chip">AI confidence  <strong id="ai-confidence-chip">94%</strong></div>
+</div>
+</div>
+<div class="sim-year-row">
+<div class="sim-year-copy">
+<div class="year-badge"><span class="big" id="sim-year">2026</span><span>Simulated year</span></div>
+</div>
+<div class="sim-phase" id="sim-phase">Ready to forecast</div>
+</div>
+<div class="progress-track"><div class="progress-fill" id="sim-progress"></div></div>
+</div>
+<aside class="ai-panel">
+<div class="ai-kicker">
+<div class="ai-title"><span class="ai-orb"></span>EcoTwin AI</div>
+<div class="ai-confidence">Confidence <b id="ai-confidence">94%</b></div>
+</div>
+<div class="ai-status-box">
+<div class="ai-status-label" id="ai-status-label">System ready</div>
+<div class="ai-message done" id="ai-message">Choose Run AI Simulation to begin the ten-year forecast.</div>
+</div>
+<div class="ai-sources">
+<div class="ai-source">Hutan Bandar</div>
+<div class="ai-source">Solar ATAP</div>
+<div class="ai-source">EV Blueprint</div>
+<div class="ai-source">Urban Mobility</div>
+</div>
+<div class="ai-insight">
+<div class="ai-insight-label">Live policy insight</div>
+<div class="ai-insight-text" id="ai-insight-text">Your selected policy mix is ready for analysis.</div>
+</div>
+</aside>
+</div>
+<div class="metrics-strip">
+<div class="metric-card">
+<div class="metric-top"><div><div class="metric-label">Temperature</div><div class="metric-value" id="cval-temp" style="color:#ff453a"></div></div><span class="metric-trend" id="trend-temp">Baseline</span></div>
+<canvas height="68" id="chart-temp" width="240"></canvas>
+</div>
+<div class="metric-card">
+<div class="metric-top"><div><div class="metric-label">Air Quality Index</div><div class="metric-value" id="cval-aqi" style="color:#ff9f0a"></div></div><span class="metric-trend" id="trend-aqi">Baseline</span></div>
+<canvas height="68" id="chart-aqi" width="240"></canvas>
+</div>
+<div class="metric-card">
+<div class="metric-top"><div><div class="metric-label">Wellbeing Index</div><div class="metric-value" id="cval-happy" style="color:#0071e3"></div></div><span class="metric-trend" id="trend-happy">Baseline</span></div>
+<canvas height="68" id="chart-happy" width="240"></canvas>
+</div>
+<div class="metric-card">
+<div class="metric-top"><div><div class="metric-label">Renewable Energy</div><div class="metric-value" id="cval-energy" style="color:#2fae5c"></div></div><span class="metric-trend" id="trend-energy">Baseline</span></div>
+<canvas height="68" id="chart-energy" width="240"></canvas>
+</div>
+</div>
+<div class="report-choice" id="report-choice">
+<div class="report-choice-copy">
+<h3>AI forecast complete</h3>
+<p>Continue to the interactive results or generate a professional environmental policy report.</p>
+</div>
+<div class="report-choice-actions">
+<button class="report-btn" id="view-results-btn">View Results</button>
+<button class="report-btn primary" id="generate-report-btn">📄 Generate AI Report</button>
+</div>
+</div>
+</section>
+<!-- PAGE 5 — RESULTS -->
+<section class="page" data-title="Results" id="page-results">
+<span class="eyebrow">Year 2036 Outlook</span>
+<h2 class="page-title" id="results-title">Here's what your policies built</h2>
+<div class="score-box" id="score-box"></div>
+<div class="results-grid" id="results-grid"></div>
+<div class="verdict" id="verdict"></div>
+<div class="ai-verdict-card" id="ai-verdict-results"></div>
+<div class="sdg-final" id="sdg-final"></div>
+</section>
+<!-- PAGE 6 — QUIZ (GAME) -->
+<section class="page" data-title="Quiz" id="page-quiz">
+<span class="eyebrow">Bonus Round · Eco Mayor Challenge</span>
+<h2 class="page-title">Test your eco knowledge</h2>
+<p class="lede">Three quick questions about the real Malaysian programmes behind this simulation. Answer well to boost your final score.</p>
+<div class="quiz-wrap" id="quiz-wrap"></div>
+</section>
+<!-- PAGE 6.5 — AI ECO RUSH (ANIMATED ARCADE GAME) -->
+<section class="page" data-title="Eco Rush" id="page-arcade">
+<span class="eyebrow">Bonus Round · AI Eco Rush</span>
+<h2 class="page-title">Tap fast. Keep your city clean.</h2>
+<p class="lede">Green icons fall from the sky — tap them before they land. Avoid the smoky, dirty ones. Your live city twin reacts instantly.</p>
+<div class="arcade-wrap" id="arcade-wrap"></div>
+</section>
+<!-- PAGE 7 — CERTIFICATE (GAME) -->
+<section class="page" data-title="Certificate" id="page-cert">
+<span class="eyebrow">Final Score</span>
+<h2 class="page-title">Your Eco Mayor Certificate</h2>
+<div class="cert-card" id="cert-card"></div>
+</section>
+</div>
+<div aria-hidden="true" class="report-modal" id="report-modal">
+<div class="report-dialog">
+<div class="report-toolbar">
+<button aria-label="Close report" class="report-close" id="report-close">×</button>
+<div class="report-toolbar-copy">
+<h3>EcoTwin AI Report Preview</h3>
+<p>Review the report before saving it as a PDF.</p>
+</div>
+<div class="report-toolbar-actions">
+<button class="report-btn" id="report-results-btn">View Results</button>
+<button class="report-btn primary" id="download-report-btn">Download PDF</button>
+</div>
+</div>
+<div class="report-preview-scroll">
+<div id="pdf-report"></div>
+</div>
+</div>
+</div>
+<div class="controls" id="controls"></div>
+<!-- EcoTwin AI V5 interactive advisor -->
+<button aria-label="Ask EcoTwin AI" id="ai-chat-launcher">
+<span class="badge-pill">Ask EcoTwin AI 💬</span>
+<span class="ai-live-ring"></span>✦
+</button>
+<div aria-hidden="true" id="ai-chat-panel">
+<div class="ai-chat-header">
+<div>
+<div class="ai-chat-header-title"><span class="orb"></span>EcoTwin AI Advisor</div>
+<div class="ai-chat-header-sub">Grounded in your live simulation data</div>
+</div>
+<button aria-label="Close" class="ai-chat-close" id="ai-chat-close">×</button>
+</div>
+<div class="ai-mode-bar">
+<div class="ai-mode-top"><div class="ai-mode-title">✦ AI Interaction Mode</div><span class="ai-status-pill demo" id="ai-connection-status">Smart Demo</span></div>
+<div class="ai-config-row">
+<div class="ai-key-wrap"><input id="ai-api-key" placeholder="Paste your own OpenAI API key" type="password"/><button aria-label="Show or hide key" class="ai-eye" id="ai-key-eye">◉</button></div>
+<select class="ai-model-select" id="ai-model"><option value="gpt-5-mini">GPT-5 mini</option><option value="gpt-4.1-mini">GPT-4.1 mini</option><option value="gpt-4.1">GPT-4.1</option></select>
+</div>
+<div class="ai-action-row"><button class="ai-mini-btn primary" id="ai-save-key">Activate AI</button><button class="ai-mini-btn" id="ai-test-key">Test</button><button class="ai-mini-btn danger" id="ai-clear-key">Clear</button></div>
+<div class="ai-privacy">Your key stays in this browser only. For public deployment, a secure server proxy is recommended.</div>
+</div>
+<div class="ai-chat-messages" id="ai-chat-messages"></div>
+<div class="ai-chat-suggestions" id="ai-chat-suggestions"></div>
+<div class="ai-chat-inputrow">
+<input autocomplete="off" id="ai-chat-input" placeholder="Ask about your city's policy mix…" type="text"/>
+<button aria-label="Send" id="ai-chat-send">➤</button>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script src="script.js"></script></body>
+</html>
